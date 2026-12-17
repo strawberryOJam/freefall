@@ -43,23 +43,25 @@ struct SettingsView: View {
             }
             .navigationSplitViewColumnWidth(170)
         } detail: {
-            Group {
-                switch pane ?? .general {
-                case .general: general
-                case .models: models
-                case .safety: safety
-                case .privacy: privacy
-                case .shortcuts: shortcuts
-                case .voice: voice
-                case .about: about
-                }
-            }
-            .formStyle(.grouped)
-            .toggleStyle(CanopySwitch())
-            .safeAreaInset(edge: .top, spacing: 0) {
+            // Grouped forms draw from the top of the column and ignore a
+            // safe-area inset, so the pane name used to sit on the first section.
+            VStack(alignment: .leading, spacing: 0) {
                 Text((pane ?? .general).rawValue).font(T.title).foregroundStyle(P.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 20).padding(.top, 14)
+                    .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 2)
+                Group {
+                    switch pane ?? .general {
+                    case .general: general
+                    case .models: models
+                    case .safety: safety
+                    case .privacy: privacy
+                    case .shortcuts: shortcuts
+                    case .voice: voice
+                    case .about: about
+                    }
+                }
+                .formStyle(.grouped)
+                .toggleStyle(CanopySwitch())
             }
         }
         .tint(P.canopy)
